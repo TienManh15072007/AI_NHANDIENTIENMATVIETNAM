@@ -21,14 +21,14 @@ from sklearn.metrics import classification_report, confusion_matrix
 st.set_page_config(page_title="App Nhận Diện Tiền Tệ Việt Nam", layout="wide")
 
 # Đường dẫn lưu file model local
-MODEL_PATH = "best_model.keras"
+MODEL_PATH = "tienVN_MobileNetV2_Transfer.keras"
 
 # ── Hàm tải và nạp mô hình tự động ───────────────────────────
 @st.cache_resource
 def download_and_load_model():
     if not os.path.exists(MODEL_PATH):
         # Bạn có thể thay link này bằng link Release thực tế trên GitHub của bạn sau khi tạo release
-        url = "https://github.com/TienManh15072007/AI_PROJECT_NHANDIENTIEN/releases/download/v1.0/best_model.keras"
+        url = "https://github.com/TienManh15072007/AI_NHANDIENTIENMATVIETNAM/releases/download/v1.0/tienVN_MobileNetV2_Transfer.keras"
         try:
             with st.spinner("Đang tải file model (.keras) từ GitHub về server..."):
                 urllib.request.urlretrieve(url, MODEL_PATH)
